@@ -7,24 +7,17 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StoreTransactionRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            'category_id' => 'required|exists:categories,id',
-            'type' => 'required|in:ingreso,egreso',
+            'category_id' => 'nullable|exists:categories,id',
+            'description' => 'nullable|string|max:255',
+            'type' => 'required|in:ingreso,egreso,ahorro',
             'amount' => 'required|numeric|min:0.01',
             'date' => 'required|date',
         ];

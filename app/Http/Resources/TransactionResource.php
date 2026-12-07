@@ -14,6 +14,7 @@ class TransactionResource extends JsonResource
             'user_id' => $this->user_id,
             'category_id' => $this->category_id,
             'category_name' => $this->category?->name,
+            'description' => $this->description,
             'type' => $this->type,
             'amount' => (float) $this->amount,
             'date' => $this->date,
